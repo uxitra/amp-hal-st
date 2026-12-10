@@ -47,6 +47,14 @@
 #define HAL_CORDIC_MODULE_ENABLED
 #define HAL_CRC_MODULE_ENABLED
 #define HAL_CRYP_MODULE_ENABLED
+#define HAL_CCB_MODULE_ENABLED
+#define HAL_DMA2D_MODULE_ENABLED
+#define HAL_GFXTIM_MODULE_ENABLED
+#define HAL_JPEG_MODULE_ENABLED
+#define HAL_LTDC_MODULE_ENABLED
+#define HAL_MDF_MODULE_ENABLED
+/*#define HAL_PLAY_MODULE_ENABLED */
+#define HAL_SDIO_MODULE_ENABLED
 #define HAL_DAC_MODULE_ENABLED
 #define HAL_DCACHE_MODULE_ENABLED
 #define HAL_DCMI_MODULE_ENABLED
@@ -191,6 +199,10 @@ extern unsigned int hse_value;
 #define  USE_RTOS                   0U
 #define  PREFETCH_ENABLE            0U               /*!< Enable prefetch */
 
+/* ############################################ Max IO function number for SDIO device ############################## */
+#define SDIO_MAX_IO_NUMBER          7U /*!< SDIO device support maximum IO number */
+#define USE_SDIO_TRANSCEIVER        1U /*!< SDIO Transceiver                      */
+
 /* ############################################ Assert Selection #################################################### */
 
 /**
@@ -212,16 +224,19 @@ extern unsigned int hse_value;
   *        for each PPP peripheral).
   */
 #define  USE_HAL_ADC_REGISTER_CALLBACKS       0U    /* ADC register callback disabled       */
+#define  USE_HAL_CCB_REGISTER_CALLBACKS  0U    /* CCB register callback disabled*/
 #define  USE_HAL_CEC_REGISTER_CALLBACKS       0U    /* CEC register callback disabled       */
 #define  USE_HAL_COMP_REGISTER_CALLBACKS      0U    /* COMP register callback disabled      */
 #define  USE_HAL_CORDIC_REGISTER_CALLBACKS    0U    /* CORDIC register callback disabled    */
 #define  USE_HAL_CRYP_REGISTER_CALLBACKS      0U    /* CRYP register callback disabled      */
 #define  USE_HAL_DAC_REGISTER_CALLBACKS       0U    /* DAC register callback disabled       */
+#define  USE_HAL_DMA2D_REGISTER_CALLBACKS0U    /* DMA2D register callback disabled*/
 #define  USE_HAL_DCMI_REGISTER_CALLBACKS      0U    /* DCMI register callback disabled      */
 #define  USE_HAL_DTS_REGISTER_CALLBACKS       0U    /* DTS register callback disabled       */
 #define  USE_HAL_ETH_REGISTER_CALLBACKS       0U    /* ETH register callback disabled       */
 #define  USE_HAL_FDCAN_REGISTER_CALLBACKS     0U    /* FDCAN register callback disabled     */
 #define  USE_HAL_FMAC_REGISTER_CALLBACKS      0U    /* FMAC register callback disabled      */
+#define  USE_HAL_GFXTIM_REGISTER_CALLBACKS0U    /* GFXTIM register callback disabled*/
 #define  USE_HAL_NOR_REGISTER_CALLBACKS       0U    /* NOR register callback disabled       */
 #define  USE_HAL_HASH_REGISTER_CALLBACKS      0U    /* HASH register callback disabled      */
 #define  USE_HAL_HCD_REGISTER_CALLBACKS       0U    /* HCD register callback disabled       */
@@ -230,19 +245,24 @@ extern unsigned int hse_value;
 #define  USE_HAL_I3C_REGISTER_CALLBACKS       0U    /* I3C register callback disabled       */
 #define  USE_HAL_IRDA_REGISTER_CALLBACKS      0U    /* IRDA register callback disabled      */
 #define  USE_HAL_IWDG_REGISTER_CALLBACKS      0U    /* IWDG register callback disabled      */
+#define  USE_HAL_JPEG_REGISTER_CALLBACKS 0U    /* JPEG register callback disabled*/
 #define  USE_HAL_LPTIM_REGISTER_CALLBACKS     0U    /* LPTIM register callback disabled     */
+#define  USE_HAL_LTDC_REGISTER_CALLBACKS 0U    /* LTDC register callback disabled*/
+#define  USE_HAL_MDF_REGISTER_CALLBACKS  0U    /* MDF register callback disabled*/
 #define  USE_HAL_MMC_REGISTER_CALLBACKS       0U    /* MMC register callback disabled       */
 #define  USE_HAL_NAND_REGISTER_CALLBACKS      0U    /* NAND register callback disabled      */
 
 #define  USE_HAL_OPAMP_REGISTER_CALLBACKS     0U    /* OTFDEC register callback disabled    */
 #define  USE_HAL_OTFDEC_REGISTER_CALLBACKS    0U    /* OPAMP register callback disabled     */
 #define  USE_HAL_PCD_REGISTER_CALLBACKS       0U    /* PCD register callback disabled       */
+#define  USE_HAL_PLAY_REGISTER_CALLBACKS 0U    /* PLAY register callback disabled*/
 #define  USE_HAL_PKA_REGISTER_CALLBACKS       0U    /* PKA register callback disabled       */
 #define  USE_HAL_RAMCFG_REGISTER_CALLBACKS    0U    /* RAMCFG register callback disabled    */
 #define  USE_HAL_RNG_REGISTER_CALLBACKS       0U    /* RNG register callback disabled       */
 #define  USE_HAL_RTC_REGISTER_CALLBACKS       0U    /* RTC register callback disabled       */
 #define  USE_HAL_SAI_REGISTER_CALLBACKS       0U    /* SAI register callback disabled       */
 #define  USE_HAL_SD_REGISTER_CALLBACKS        0U    /* SD register callback disabled        */
+#define  USE_HAL_SDIO_REGISTER_CALLBACKS 0U    /* SDIO register callback disabled*/
 #define  USE_HAL_SDRAM_REGISTER_CALLBACKS     0U    /* SDRAM register callback disabled     */
 #define  USE_HAL_SMARTCARD_REGISTER_CALLBACKS 0U    /* SMARTCARD register callback disabled */
 #define  USE_HAL_SMBUS_REGISTER_CALLBACKS     0U    /* SMBUS register callback disabled     */
@@ -261,6 +281,12 @@ extern unsigned int hse_value;
  * Deactivated: CRC code cleaned from driver
  */
 #define USE_SPI_CRC                   0U
+
+/* DMA2D COMMAND List Feature: Use to activate Command List feature inside HAL DMA2D Driver
+ * Activated (1): DMA2D COmmand list code is present inside driver
+ * Deactivated (0): DMA2D Direct Mode code is present inside driver
+  */
+#define USE_DMA2D_COMMAND_LIST_MODE   0U
 
 /* Includes ----------------------------------------------------------------------------------------------------------*/
 
@@ -479,6 +505,38 @@ extern unsigned int hse_value;
 #ifdef HAL_RAMCFG_MODULE_ENABLED
  #include "stm32h5xx_hal_ramcfg.h"
 #endif /* HAL_RAMCFG_MODULE_ENABLED */
+
+#ifdef HAL_CCB_MODULE_ENABLED
+ #include "stm32h5xx_hal_ccb.h"
+#endif /* HAL_CCB_MODULE_ENABLED */
+
+#ifdef HAL_DMA2D_MODULE_ENABLED
+ #include "stm32h5xx_hal_dma2d.h"
+#endif /* HAL_DMA2D_MODULE_ENABLED */
+
+#ifdef HAL_GFXTIM_MODULE_ENABLED
+ #include "stm32h5xx_hal_gfxtim.h"
+#endif /* HAL_GFXTIM_MODULE_ENABLED */
+
+#ifdef HAL_MDF_MODULE_ENABLED
+ #include "stm32h5xx_hal_mdf.h"
+#endif /* HAL_MDF_MODULE_ENABLED */
+
+#ifdef HAL_JPEG_MODULE_ENABLED
+ #include "stm32h5xx_hal_jpeg.h"
+#endif /* HAL_JPEG_MODULE_ENABLED */
+
+#ifdef HAL_LTDC_MODULE_ENABLED
+ #include "stm32h5xx_hal_ltdc.h"
+#endif /* HAL_LTDC_MODULE_ENABLED */
+
+#ifdef HAL_SDIO_MODULE_ENABLED
+ #include "stm32h5xx_hal_sdio.h"
+#endif /* HAL_SDIO_MODULE_ENABLED */
+
+#ifdef HAL_PLAY_MODULE_ENABLED
+ #include "stm32h5xx_hal_play.h"
+#endif /* HAL_PLAY_MODULE_ENABLED */
 
 /* Exported macro ----------------------------------------------------------------------------------------------------*/
 

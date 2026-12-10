@@ -1129,7 +1129,7 @@ and 8-bit Java bytecodes in Jazelle state.
       <accept Dcore="ARMV81MML"/>
       <accept Dcore="Cortex-M55"/>
       <accept Dcore="Cortex-M85"/>
-    </condition>
+    </condition>    
     <condition id="ARMv8x-MML Device">
       <description>Armv8-M/Armv8.1-M architecture based device</description>
       <accept condition="ARMv8-MML Device"/>

@@ -1,8 +1,8 @@
 /**
   ******************************************************************************
-  * @file      startup_stm32h5efxx.s
+  * @file      startup_stm32h5f4xx.s
   * @author    MCD Application Team
-  * @brief     STM32H5E4xx/STM32H5E5xx/STM32H5F4xx/STM32H5F5xx devices vector table GCC toolchain.
+  * @brief     STM32H5F5xx devices vector table GCC toolchain.
   *            This module performs:
   *                - Set the initial SP
   *                - Set the initial PC == Reset_Handler,
@@ -15,7 +15,7 @@
   ******************************************************************************
   * @attention
   *
-  * Copyright (c) 2023 STMicroelectronics.
+  * Copyright (c) 2025 STMicroelectronics.
   * All rights reserved.
   *
   * This software is licensed under terms that can be found in the LICENSE file
@@ -60,8 +60,9 @@ defined in linker script */
 	.weak	Reset_Handler
 	.type	Reset_Handler, %function
 Reset_Handler:
-  ldr   r0, =_estack
-  mov   sp, r0          /* set stack pointer */
+  ldr   sp, =_estack    /* set stack pointer */
+  ldr   r0, =_sstack
+  msr   MSPLIM, r0      /* set stack pointer limit */
 /* Call the clock system initialization function.*/
   bl  SystemInit
 
@@ -122,7 +123,7 @@ Infinite_Loop:
 
 /******************************************************************************
 *
-* The STM32H5E4xx/STM32H5E5xx/STM32H5F4xx/STM32H5F5xx vector table.  Note that the proper constructs
+* The STM32H573xx vector table.  Note that the proper constructs
 * must be placed on this to ensure that it ends up at physical address
 * 0x0000.0000.
 *
@@ -222,7 +223,7 @@ g_pfnVectors:
 	.word	TIM15_IRQHandler
 	.word	TIM16_IRQHandler
 	.word	TIM17_IRQHandler
-	.word	OTG_FS_IRQHandler
+	.word	0
 	.word	CRS_IRQHandler
 	.word	UCPD1_IRQHandler
 	.word	FMC_IRQHandler
@@ -288,13 +289,13 @@ g_pfnVectors:
 	.word	GPDMA1_Channel9_IRQHandler
 	.word	GPDMA1_Channel10_IRQHandler
 	.word	GPDMA1_Channel11_IRQHandler
-	.word	GPDMA2_Channel8_IRQHandler
-	.word	GPDMA2_Channel9_IRQHandler
+	.word	GPDMA2_Channel8_IRQHandler 
+	.word	GPDMA2_Channel9_IRQHandler 
 	.word	GPDMA2_Channel10_IRQHandler
 	.word	GPDMA2_Channel11_IRQHandler
 	.word	GFXTIM_IRQHandler
-	.word	LTDC_IRQHandler
-	.word	LTDC_ER_IRQHandler
+	.word	LCD_IRQHandler
+	.word	LCD_GBL_ERROR_IRQHandler
 	.word	PLAY1_IRQHandler
 	.word	PLAY1_S_IRQHandler
 	.word	ADC3_IRQHandler
@@ -308,8 +309,7 @@ g_pfnVectors:
 	.word	MDF1_FLT3_IRQHandler
 	.word	MDF1_FLT4_IRQHandler
 	.word	MDF1_FLT5_IRQHandler
-	.word	ADF1_IRQHandler
-	.word	OTG_HS_IRQHandler
+	.word	ADF1_FLT0_IRQHandler
 
 	.size	g_pfnVectors, .-g_pfnVectors
 
@@ -573,9 +573,6 @@ g_pfnVectors:
 	.weak	TIM17_IRQHandler
 	.thumb_set TIM17_IRQHandler,Default_Handler
 
-	.weak	OTG_FS_IRQHandler
-	.thumb_set OTG_FS_IRQHandler,Default_Handler
-
 	.weak	CRS_IRQHandler
 	.thumb_set CRS_IRQHandler,Default_Handler
 
@@ -743,6 +740,7 @@ g_pfnVectors:
 
 	.weak	LPTIM6_IRQHandler
 	.thumb_set LPTIM6_IRQHandler,Default_Handler
+
 	.weak	I3C2_EV_IRQHandler
 	.thumb_set I3C2_EV_IRQHandler,Default_Handler
 
@@ -785,11 +783,11 @@ g_pfnVectors:
 	.weak	GFXTIM_IRQHandler
 	.thumb_set GFXTIM_IRQHandler,Default_Handler
 
-	.weak	LTDC_IRQHandler
-	.thumb_set LTDC_IRQHandler,Default_Handler
+	.weak	LCD_IRQHandler
+	.thumb_set LCD_IRQHandler,Default_Handler
 
-	.weak	LTDC_ER_IRQHandler
-	.thumb_set LTDC_ER_IRQHandler,Default_Handler
+	.weak	LCD_GBL_ERROR_IRQHandler
+	.thumb_set LCD_GBL_ERROR_IRQHandler,Default_Handler
 
 	.weak	PLAY1_IRQHandler
 	.thumb_set PLAY1_IRQHandler,Default_Handler
@@ -830,8 +828,5 @@ g_pfnVectors:
 	.weak	MDF1_FLT5_IRQHandler
 	.thumb_set MDF1_FLT5_IRQHandler,Default_Handler
 
-	.weak	ADF1_IRQHandler
-	.thumb_set ADF1_IRQHandler,Default_Handler
-
-	.weak	OTG_HS_IRQHandler
-	.thumb_set OTG_HS_IRQHandler,Default_Handler
+	.weak	ADF1_FLT0_IRQHandler
+	.thumb_set ADF1_FLT0_IRQHandler,Default_Handler

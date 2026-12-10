@@ -53,13 +53,6 @@ function(add_hal_driver target_name hal_driver cmsis)
         ${cmsis}/Device/ST/*/Source/Templates/gcc/startup_${TARGET_MCU}xx_cm4.s
     )
 
-    # The STM32H5E4/H5E5/H5F4/H5F5 lines share one vector table
-    if (TARGET_MCU MATCHES "^stm32h5[ef][45]$")
-        file(GLOB startup_source
-            ${cmsis}/Device/ST/*/Source/Templates/gcc/startup_stm32h5efxx.s
-        )
-    endif()
-
     if (startup_source)
         set_target_properties(${target_name} PROPERTIES HALST_STARTUP_SOURCE ${startup_source})
     endif()
