@@ -86,6 +86,8 @@
       <input name="ETH_TXD2"/>
       <input name="ETH_TXD3"/>
       <input name="ETH_TX_CLK"/>
+      <input name="ETH_MII_"/>
+      <input name="ETH_RMII_"/>
     </pin>
   </peripheral>
   <peripheral name="UsbFs">
