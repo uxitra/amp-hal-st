@@ -159,6 +159,11 @@
 #define GTZC_CFGR2_MSK                   0xFF0FFF05U
 #define GTZC_CFGR3_MSK                   0x05A6FF03U
 #define GTZC_CFGR4_MSK                   0x3F1F0FDFU
+#elif defined(STM32H5E4xx) || defined(STM32H5E5xx) || defined(STM32H5F4xx) || defined(STM32H5F5xx)
+#define GTZC_CFGR1_MSK                   0xFFFFFFFFU
+#define GTZC_CFGR2_MSK                   0xFF37FF3FU
+#define GTZC_CFGR3_MSK                   0xFFFFFFF7U
+#define GTZC_CFGR4_MSK                   0xFFFF1FFFU
 #elif defined(STM32H503xx)
 #define GTZC_CFGR1_MSK                   0xC21E7E33U
 #define GTZC_CFGR2_MSK                   0x12080B19U

@@ -59,13 +59,19 @@
 
 #if !defined (STM32H573xx) && !defined (STM32H563xx) \
     && !defined (STM32H562xx) && !defined (STM32H503xx) \
-    && !defined (STM32H533xx) && !defined (STM32H523xx)
+    && !defined (STM32H533xx) && !defined (STM32H523xx) \
+    && !defined (STM32H5E4xx) && !defined (STM32H5E5xx) \
+    && !defined (STM32H5F4xx) && !defined (STM32H5F5xx)
   /* #define STM32H573xx  */   /*!< STM32H573xx Devices   */
   /* #define STM32H563xx  */   /*!< STM32H563xx Devices   */
   /* #define STM32H562xx  */   /*!< STM32H562xx Devices   */
   /* #define STM32H503xx  */   /*!< STM32H503xx Devices   */
   /* #define STM32H533xx  */   /*!< STM32H533xx Devices   */
   /* #define STM32H523xx  */   /*!< STM32H523xx Devices   */  
+  /* #define STM32H5E4xx  */   /*!< STM32H5E4xx Devices   */
+  /* #define STM32H5E5xx  */   /*!< STM32H5E5xx Devices   */
+  /* #define STM32H5F4xx  */   /*!< STM32H5F4xx Devices   */
+  /* #define STM32H5F5xx  */   /*!< STM32H5F5xx Devices   */
 #endif
 
 /*  Tip: To avoid modifying this file each time you need to switch between these
@@ -111,6 +117,14 @@
   #include "stm32h523xx.h"
 #elif defined(STM32H533xx)
   #include "stm32h533xx.h"
+#elif defined(STM32H5E4xx)
+  #include "stm32h5e4xx.h"
+#elif defined(STM32H5E5xx)
+  #include "stm32h5e5xx.h"
+#elif defined(STM32H5F4xx)
+  #include "stm32h5f4xx.h"
+#elif defined(STM32H5F5xx)
+  #include "stm32h5f5xx.h"
 #else
   #error "Please select first the target STM32H5xx device used in your application (in stm32h5xx.h file)"
 #endif

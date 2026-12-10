@@ -70,6 +70,10 @@ target_compile_definitions(st.hal_driver_stm32h5xx PUBLIC
     DEVICE_HEADER="stm32h5xx.h"
     $<$<STREQUAL:${TARGET_MCU},stm32h563>:STM32H563xx=1>
     $<$<STREQUAL:${TARGET_MCU},stm32h573>:STM32H573xx=1>
+    $<$<STREQUAL:${TARGET_MCU},stm32h5e4>:STM32H5E4xx=1>
+    $<$<STREQUAL:${TARGET_MCU},stm32h5e5>:STM32H5E5xx=1>
+    $<$<STREQUAL:${TARGET_MCU},stm32h5f4>:STM32H5F4xx=1>
+    $<$<STREQUAL:${TARGET_MCU},stm32h5f5>:STM32H5F5xx=1>
 )
 
 # Fix optimization for long file which is breaking the compiler

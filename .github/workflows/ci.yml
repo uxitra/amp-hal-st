@@ -108,7 +108,11 @@ jobs:
             "stm32f746",
             "stm32f767",
             "stm32h563",
-            "stm32h573"
+            "stm32h573",
+            "stm32h5e4",
+            "stm32h5e5",
+            "stm32h5f4",
+            "stm32h5f5"
           ]
         include:
           - gcc: "8-2019-q3"
@@ -174,7 +178,11 @@ jobs:
             "stm32f746",
             "stm32f767",
             "stm32h563",
-            "stm32h573"
+            "stm32h573",
+            "stm32h5e4",
+            "stm32h5e5",
+            "stm32h5f4",
+            "stm32h5f5"
           ]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

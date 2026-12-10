@@ -83,6 +83,9 @@ ErrorStatus LL_EXTI_DeInit(void)
   LL_EXTI_WriteReg(IMR1,   0xFFFE0000U);
 #if (defined(STM32H573xx) || defined(STM32H563xx) || defined(STM32H562xx))
   LL_EXTI_WriteReg(IMR2,   0x03DBBFFFU);
+#elif defined(STM32H5E4xx) || defined(STM32H5E5xx) || defined(STM32H5F4xx) || defined(STM32H5F5xx)
+  LL_EXTI_WriteReg(IMR2,   0xF3D9BFFFU);
+  LL_EXTI_WriteReg(IMR3,   0x00000002U);
 #elif defined(STM32H533xx)
   LL_EXTI_WriteReg(IMR2,   0x07DBFFFFU);
 #else

@@ -1431,7 +1431,7 @@ typedef struct
 #if defined (COMP1)
 #define LL_GPDMA1_TRIGGER_COMP1_OUT           44U      /*!< GPDMA1 HW Trigger signal is COMP1_OUT          */
 #endif /* COMP1 */
-#if defined (STM32H503xx) || defined(STM32H523xx) || defined(STM32H533xx)
+#if defined (STM32H503xx) || defined(STM32H523xx) || defined(STM32H533xx) || defined(STM32H5E4xx) || defined(STM32H5E5xx) || defined(STM32H5F4xx) || defined(STM32H5F5xx)
 #define LL_GPDMA1_TRIGGER_EVENTOUT            45U      /*!< GPDMA1 HW Trigger signal is EVENTOUT           */
 #endif /* STM32H503xx || STM32H523xx || STM32H533xx */
 
@@ -1495,7 +1495,7 @@ typedef struct
 #if defined (COMP1)
 #define LL_GPDMA2_TRIGGER_COMP1_OUT           44U      /*!< GPDMA2 HW Trigger signal is COMP1_OUT          */
 #endif /* COMP1 */
-#if defined (STM32H503xx) || defined(STM32H523xx) || defined(STM32H533xx)
+#if defined (STM32H503xx) || defined(STM32H523xx) || defined(STM32H533xx) || defined(STM32H5E4xx) || defined(STM32H5E5xx) || defined(STM32H5F4xx) || defined(STM32H5F5xx)
 #define LL_GPDMA2_TRIGGER_EVENTOUT            45U      /*!< GPDMA2 HW Trigger signal is EVENTOUT           */
 #endif /* STM32H503xx || STM32H523xx || STM32H533xx */
 /**

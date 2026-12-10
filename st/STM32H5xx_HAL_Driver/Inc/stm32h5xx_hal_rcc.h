@@ -977,6 +977,60 @@ typedef struct
                                                   } while(0)
 #endif /* GPIOI */
 
+#if defined(GPIOJ)
+#define __HAL_RCC_GPIOJ_CLK_ENABLE()           do { \
+                                                    __IO uint32_t tmpreg; \
+                                                    SET_BIT(RCC->AHB2ENR, RCC_AHB2ENR_GPIOJEN); \
+                                                    /* Delay after an RCC peripheral clock enabling */ \
+                                                    tmpreg = READ_BIT(RCC->AHB2ENR, RCC_AHB2ENR_GPIOJEN); \
+                                                    UNUSED(tmpreg); \
+                                                  } while(0)
+#endif /* GPIOJ */
+
+#if defined(GPIOK)
+#define __HAL_RCC_GPIOK_CLK_ENABLE()           do { \
+                                                    __IO uint32_t tmpreg; \
+                                                    SET_BIT(RCC->AHB2ENR, RCC_AHB2ENR_GPIOKEN); \
+                                                    /* Delay after an RCC peripheral clock enabling */ \
+                                                    tmpreg = READ_BIT(RCC->AHB2ENR, RCC_AHB2ENR_GPIOKEN); \
+                                                    UNUSED(tmpreg); \
+                                                  } while(0)
+#endif /* GPIOK */
+
+#if defined(USB_OTG_FS)
+#define __HAL_RCC_USB_OTG_FS_CLK_ENABLE()          do { \
+                                                    __IO uint32_t tmpreg; \
+                                                    SET_BIT(RCC->AHB2ENR, RCC_AHB2ENR_OTGFSEN); \
+                                                    /* Delay after an RCC peripheral clock enabling */ \
+                                                    tmpreg = READ_BIT(RCC->AHB2ENR, RCC_AHB2ENR_OTGFSEN); \
+                                                    UNUSED(tmpreg); \
+                                                  } while(0)
+#define __HAL_RCC_USB_OTG_FS_CLK_DISABLE()         CLEAR_BIT(RCC->AHB2ENR, RCC_AHB2ENR_OTGFSEN)
+#define __HAL_RCC_USB_OTG_FS_IS_CLK_ENABLED()      (READ_BIT(RCC->AHB2ENR, RCC_AHB2ENR_OTGFSEN) != 0U)
+#define __HAL_RCC_USB_OTG_FS_IS_CLK_DISABLED()     (READ_BIT(RCC->AHB2ENR, RCC_AHB2ENR_OTGFSEN) == 0U)
+#define __HAL_RCC_USB_OTG_FS_FORCE_RESET()         SET_BIT(RCC->AHB2RSTR, RCC_AHB2RSTR_OTGFSRST)
+#define __HAL_RCC_USB_OTG_FS_RELEASE_RESET()       CLEAR_BIT(RCC->AHB2RSTR, RCC_AHB2RSTR_OTGFSRST)
+#define __HAL_RCC_USB_OTG_FS_CLK_SLEEP_ENABLE()    SET_BIT(RCC->AHB2LPENR, RCC_AHB2LPENR_OTGFSLPEN)
+#define __HAL_RCC_USB_OTG_FS_CLK_SLEEP_DISABLE()   CLEAR_BIT(RCC->AHB2LPENR, RCC_AHB2LPENR_OTGFSLPEN)
+#endif /* USB_OTG_FS */
+
+#if defined(USB_OTG_HS)
+#define __HAL_RCC_USB_OTG_HS_CLK_ENABLE()          do { \
+                                                    __IO uint32_t tmpreg; \
+                                                    SET_BIT(RCC->AHB2ENR, RCC_AHB2ENR_OTGHSEN); \
+                                                    /* Delay after an RCC peripheral clock enabling */ \
+                                                    tmpreg = READ_BIT(RCC->AHB2ENR, RCC_AHB2ENR_OTGHSEN); \
+                                                    UNUSED(tmpreg); \
+                                                  } while(0)
+#define __HAL_RCC_USB_OTG_HS_CLK_DISABLE()         CLEAR_BIT(RCC->AHB2ENR, RCC_AHB2ENR_OTGHSEN)
+#define __HAL_RCC_USB_OTG_HS_IS_CLK_ENABLED()      (READ_BIT(RCC->AHB2ENR, RCC_AHB2ENR_OTGHSEN) != 0U)
+#define __HAL_RCC_USB_OTG_HS_IS_CLK_DISABLED()     (READ_BIT(RCC->AHB2ENR, RCC_AHB2ENR_OTGHSEN) == 0U)
+#define __HAL_RCC_USB_OTG_HS_FORCE_RESET()         SET_BIT(RCC->AHB2RSTR, RCC_AHB2RSTR_OTGHSRST)
+#define __HAL_RCC_USB_OTG_HS_RELEASE_RESET()       CLEAR_BIT(RCC->AHB2RSTR, RCC_AHB2RSTR_OTGHSRST)
+#define __HAL_RCC_USB_OTG_HS_CLK_SLEEP_ENABLE()    SET_BIT(RCC->AHB2LPENR, RCC_AHB2LPENR_OTGHSLPEN)
+#define __HAL_RCC_USB_OTG_HS_CLK_SLEEP_DISABLE()   CLEAR_BIT(RCC->AHB2LPENR, RCC_AHB2LPENR_OTGHSLPEN)
+#endif /* USB_OTG_HS */
+
 #define __HAL_RCC_ADC_CLK_ENABLE()             do { \
                                                     __IO uint32_t tmpreg; \
                                                     SET_BIT(RCC->AHB2ENR, RCC_AHB2ENR_ADCEN); \
@@ -1095,6 +1149,14 @@ typedef struct
 #if defined(GPIOI)
 #define __HAL_RCC_GPIOI_CLK_DISABLE()          CLEAR_BIT(RCC->AHB2ENR, RCC_AHB2ENR_GPIOIEN)
 #endif /* GPIOI */
+
+#if defined(GPIOJ)
+#define __HAL_RCC_GPIOJ_CLK_DISABLE()          CLEAR_BIT(RCC->AHB2ENR, RCC_AHB2ENR_GPIOJEN)
+#endif /* GPIOJ */
+
+#if defined(GPIOK)
+#define __HAL_RCC_GPIOK_CLK_DISABLE()          CLEAR_BIT(RCC->AHB2ENR, RCC_AHB2ENR_GPIOKEN)
+#endif /* GPIOK */
 
 #define __HAL_RCC_ADC_CLK_DISABLE()            CLEAR_BIT(RCC->AHB2ENR, RCC_AHB2ENR_ADCEN)
 
@@ -2181,6 +2243,14 @@ typedef struct
 #define __HAL_RCC_GPIOI_IS_CLK_ENABLED()        (READ_BIT(RCC->AHB2ENR, RCC_AHB2ENR_GPIOIEN) != 0U)
 #endif /* GPIOI */
 
+#if defined(GPIOJ)
+#define __HAL_RCC_GPIOJ_IS_CLK_ENABLED()        (READ_BIT(RCC->AHB2ENR, RCC_AHB2ENR_GPIOJEN) != 0U)
+#endif /* GPIOJ */
+
+#if defined(GPIOK)
+#define __HAL_RCC_GPIOK_IS_CLK_ENABLED()        (READ_BIT(RCC->AHB2ENR, RCC_AHB2ENR_GPIOKEN) != 0U)
+#endif /* GPIOK */
+
 #define __HAL_RCC_ADC_IS_CLK_ENABLED()          (READ_BIT(RCC->AHB2ENR, RCC_AHB2ENR_ADCEN) != 0U)
 
 #define __HAL_RCC_DAC1_IS_CLK_ENABLED()         (READ_BIT(RCC->AHB2ENR, RCC_AHB2ENR_DAC1EN) != 0U)
@@ -2237,6 +2307,14 @@ typedef struct
 #if defined(GPIOI)
 #define __HAL_RCC_GPIOI_IS_CLK_DISABLED()       (READ_BIT(RCC->AHB2ENR, RCC_AHB2ENR_GPIOIEN) == 0U)
 #endif /* GPIOI */
+
+#if defined(GPIOJ)
+#define __HAL_RCC_GPIOJ_IS_CLK_DISABLED()       (READ_BIT(RCC->AHB2ENR, RCC_AHB2ENR_GPIOJEN) == 0U)
+#endif /* GPIOJ */
+
+#if defined(GPIOK)
+#define __HAL_RCC_GPIOK_IS_CLK_DISABLED()       (READ_BIT(RCC->AHB2ENR, RCC_AHB2ENR_GPIOKEN) == 0U)
+#endif /* GPIOK */
 
 #define __HAL_RCC_ADC_IS_CLK_DISABLED()         (READ_BIT(RCC->AHB2ENR, RCC_AHB2ENR_ADCEN) == 0U)
 
@@ -2861,6 +2939,14 @@ typedef struct
 #define __HAL_RCC_GPIOI_FORCE_RESET()     SET_BIT(RCC->AHB2RSTR, RCC_AHB2RSTR_GPIOIRST)
 #endif /* GPIOI */
 
+#if defined(GPIOJ)
+#define __HAL_RCC_GPIOJ_FORCE_RESET()     SET_BIT(RCC->AHB2RSTR, RCC_AHB2RSTR_GPIOJRST)
+#endif /* GPIOJ */
+
+#if defined(GPIOK)
+#define __HAL_RCC_GPIOK_FORCE_RESET()     SET_BIT(RCC->AHB2RSTR, RCC_AHB2RSTR_GPIOKRST)
+#endif /* GPIOK */
+
 #define __HAL_RCC_ADC_FORCE_RESET()       SET_BIT(RCC->AHB2RSTR, RCC_AHB2RSTR_ADCRST)
 
 #define __HAL_RCC_DAC1_FORCE_RESET()      SET_BIT(RCC->AHB2RSTR, RCC_AHB2RSTR_DAC1RST)
@@ -2915,6 +3001,14 @@ typedef struct
 #if defined(GPIOG)
 #define __HAL_RCC_GPIOI_RELEASE_RESET()   CLEAR_BIT(RCC->AHB2RSTR, RCC_AHB2RSTR_GPIOIRST)
 #endif /* GPIOI */
+
+#if defined(GPIOJ)
+#define __HAL_RCC_GPIOJ_RELEASE_RESET()   CLEAR_BIT(RCC->AHB2RSTR, RCC_AHB2RSTR_GPIOJRST)
+#endif /* GPIOJ */
+
+#if defined(GPIOK)
+#define __HAL_RCC_GPIOK_RELEASE_RESET()   CLEAR_BIT(RCC->AHB2RSTR, RCC_AHB2RSTR_GPIOKRST)
+#endif /* GPIOK */
 
 #define __HAL_RCC_ADC_RELEASE_RESET()     CLEAR_BIT(RCC->AHB2RSTR, RCC_AHB2RSTR_ADCRST)
 
@@ -3542,6 +3636,14 @@ typedef struct
 #define __HAL_RCC_GPIOI_CLK_SLEEP_ENABLE()          SET_BIT(RCC->AHB2LPENR, RCC_AHB2LPENR_GPIOILPEN)
 #endif /* GPIOI */
 
+#if defined(GPIOJ)
+#define __HAL_RCC_GPIOJ_CLK_SLEEP_ENABLE()          SET_BIT(RCC->AHB2LPENR, RCC_AHB2LPENR_GPIOJLPEN)
+#endif /* GPIOJ */
+
+#if defined(GPIOK)
+#define __HAL_RCC_GPIOK_CLK_SLEEP_ENABLE()          SET_BIT(RCC->AHB2LPENR, RCC_AHB2LPENR_GPIOKLPEN)
+#endif /* GPIOK */
+
 #define __HAL_RCC_ADC_CLK_SLEEP_ENABLE()            SET_BIT(RCC->AHB2LPENR, RCC_AHB2LPENR_ADCLPEN)
 
 #define __HAL_RCC_DAC1_CLK_SLEEP_ENABLE()           SET_BIT(RCC->AHB2LPENR, RCC_AHB2LPENR_DAC1LPEN)
@@ -3600,6 +3702,14 @@ typedef struct
 #if defined(GPIOI)
 #define __HAL_RCC_GPIOI_CLK_SLEEP_DISABLE()         CLEAR_BIT(RCC->AHB2LPENR, RCC_AHB2LPENR_GPIOILPEN)
 #endif /* GPIOI */
+
+#if defined(GPIOJ)
+#define __HAL_RCC_GPIOJ_CLK_SLEEP_DISABLE()         CLEAR_BIT(RCC->AHB2LPENR, RCC_AHB2LPENR_GPIOJLPEN)
+#endif /* GPIOJ */
+
+#if defined(GPIOK)
+#define __HAL_RCC_GPIOK_CLK_SLEEP_DISABLE()         CLEAR_BIT(RCC->AHB2LPENR, RCC_AHB2LPENR_GPIOKLPEN)
+#endif /* GPIOK */
 
 #define __HAL_RCC_ADC_CLK_SLEEP_DISABLE()           CLEAR_BIT(RCC->AHB2LPENR, RCC_AHB2LPENR_ADCLPEN)
 

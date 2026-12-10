@@ -1,0 +1,6 @@
+#ifndef HAL_ST_DEFAULT_CLOCK_STM32H5EF_HPP
+#define HAL_ST_DEFAULT_CLOCK_STM32H5EF_HPP
+
+void ConfigureDefaultClockStm32H5EF();
+
+#endif

@@ -210,6 +210,46 @@
       }
     },
     {
+      "name": "stm32h5e4",
+      "inherits": "stm32",
+      "toolchainFile": "${sourceDir}/build/${presetName}/_deps/emil-src/cmake/toolchain-arm-gcc-m33-fpv5-sp-d16.cmake",
+      "cacheVariables": {
+        "TARGET_CORTEX": "m33",
+        "TARGET_MCU_FAMILY": "stm32h5xx",
+        "TARGET_MCU": "stm32h5e4"
+      }
+    },
+    {
+      "name": "stm32h5e5",
+      "inherits": "stm32",
+      "toolchainFile": "${sourceDir}/build/${presetName}/_deps/emil-src/cmake/toolchain-arm-gcc-m33-fpv5-sp-d16.cmake",
+      "cacheVariables": {
+        "TARGET_CORTEX": "m33",
+        "TARGET_MCU_FAMILY": "stm32h5xx",
+        "TARGET_MCU": "stm32h5e5"
+      }
+    },
+    {
+      "name": "stm32h5f4",
+      "inherits": "stm32",
+      "toolchainFile": "${sourceDir}/build/${presetName}/_deps/emil-src/cmake/toolchain-arm-gcc-m33-fpv5-sp-d16.cmake",
+      "cacheVariables": {
+        "TARGET_CORTEX": "m33",
+        "TARGET_MCU_FAMILY": "stm32h5xx",
+        "TARGET_MCU": "stm32h5f4"
+      }
+    },
+    {
+      "name": "stm32h5f5",
+      "inherits": "stm32",
+      "toolchainFile": "${sourceDir}/build/${presetName}/_deps/emil-src/cmake/toolchain-arm-gcc-m33-fpv5-sp-d16.cmake",
+      "cacheVariables": {
+        "TARGET_CORTEX": "m33",
+        "TARGET_MCU_FAMILY": "stm32h5xx",
+        "TARGET_MCU": "stm32h5f5"
+      }
+    },
+    {
       "name": "Windows",
       "inherits": "defaults",
       "toolchainFile": "${sourceDir}/build/${presetName}/_deps/emil-src/cmake/toolchain-clang-x86_64-pc-windows-msvc.cmake",
@@ -342,6 +382,66 @@
       "name": "stm32h573-MinSizeRel",
       "configuration": "MinSizeRel",
       "configurePreset": "stm32h573"
+    },
+    {
+      "name": "stm32h5e4-Debug",
+      "configuration": "Debug",
+      "configurePreset": "stm32h5e4"
+    },
+    {
+      "name": "stm32h5e4-RelWithDebInfo",
+      "configuration": "RelWithDebInfo",
+      "configurePreset": "stm32h5e4"
+    },
+    {
+      "name": "stm32h5e4-MinSizeRel",
+      "configuration": "MinSizeRel",
+      "configurePreset": "stm32h5e4"
+    },
+    {
+      "name": "stm32h5e5-Debug",
+      "configuration": "Debug",
+      "configurePreset": "stm32h5e5"
+    },
+    {
+      "name": "stm32h5e5-RelWithDebInfo",
+      "configuration": "RelWithDebInfo",
+      "configurePreset": "stm32h5e5"
+    },
+    {
+      "name": "stm32h5e5-MinSizeRel",
+      "configuration": "MinSizeRel",
+      "configurePreset": "stm32h5e5"
+    },
+    {
+      "name": "stm32h5f4-Debug",
+      "configuration": "Debug",
+      "configurePreset": "stm32h5f4"
+    },
+    {
+      "name": "stm32h5f4-RelWithDebInfo",
+      "configuration": "RelWithDebInfo",
+      "configurePreset": "stm32h5f4"
+    },
+    {
+      "name": "stm32h5f4-MinSizeRel",
+      "configuration": "MinSizeRel",
+      "configurePreset": "stm32h5f4"
+    },
+    {
+      "name": "stm32h5f5-Debug",
+      "configuration": "Debug",
+      "configurePreset": "stm32h5f5"
+    },
+    {
+      "name": "stm32h5f5-RelWithDebInfo",
+      "configuration": "RelWithDebInfo",
+      "configurePreset": "stm32h5f5"
+    },
+    {
+      "name": "stm32h5f5-MinSizeRel",
+      "configuration": "MinSizeRel",
+      "configurePreset": "stm32h5f5"
     },
     {
       "name": "Windows-Release",
