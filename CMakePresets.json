@@ -216,7 +216,8 @@
       "cacheVariables": {
         "TARGET_CORTEX": "m33",
         "TARGET_MCU_FAMILY": "stm32h5xx",
-        "TARGET_MCU": "stm32h5e4"
+        "TARGET_MCU": "stm32h5e4",
+        "TARGET_MCU_VARIANT": "stm32h5e4ijkx"
       }
     },
     {
@@ -226,7 +227,8 @@
       "cacheVariables": {
         "TARGET_CORTEX": "m33",
         "TARGET_MCU_FAMILY": "stm32h5xx",
-        "TARGET_MCU": "stm32h5e5"
+        "TARGET_MCU": "stm32h5e5",
+        "TARGET_MCU_VARIANT": "stm32h5e5zjtx"
       }
     },
     {
@@ -236,7 +238,8 @@
       "cacheVariables": {
         "TARGET_CORTEX": "m33",
         "TARGET_MCU_FAMILY": "stm32h5xx",
-        "TARGET_MCU": "stm32h5f4"
+        "TARGET_MCU": "stm32h5f4",
+        "TARGET_MCU_VARIANT": "stm32h5f4ijkxq"
       }
     },
     {
@@ -246,7 +249,52 @@
       "cacheVariables": {
         "TARGET_CORTEX": "m33",
         "TARGET_MCU_FAMILY": "stm32h5xx",
-        "TARGET_MCU": "stm32h5f5"
+        "TARGET_MCU": "stm32h5f5",
+        "TARGET_MCU_VARIANT": "stm32h5f5ljhxq"
+      }
+    },
+    {
+      "name": "stm32h5f5-ijkxq",
+      "inherits": "stm32",
+      "toolchainFile": "${sourceDir}/build/${presetName}/_deps/emil-src/cmake/toolchain-arm-gcc-m33-fpv5-sp-d16.cmake",
+      "cacheVariables": {
+        "TARGET_CORTEX": "m33",
+        "TARGET_MCU_FAMILY": "stm32h5xx",
+        "TARGET_MCU": "stm32h5f5",
+        "TARGET_MCU_VARIANT": "stm32h5f5ijkxq"
+      }
+    },
+    {
+      "name": "stm32h5f5-ijtxq",
+      "inherits": "stm32",
+      "toolchainFile": "${sourceDir}/build/${presetName}/_deps/emil-src/cmake/toolchain-arm-gcc-m33-fpv5-sp-d16.cmake",
+      "cacheVariables": {
+        "TARGET_CORTEX": "m33",
+        "TARGET_MCU_FAMILY": "stm32h5xx",
+        "TARGET_MCU": "stm32h5f5",
+        "TARGET_MCU_VARIANT": "stm32h5f5ijtxq"
+      }
+    },
+    {
+      "name": "stm32h5f5-vjyxq",
+      "inherits": "stm32",
+      "toolchainFile": "${sourceDir}/build/${presetName}/_deps/emil-src/cmake/toolchain-arm-gcc-m33-fpv5-sp-d16.cmake",
+      "cacheVariables": {
+        "TARGET_CORTEX": "m33",
+        "TARGET_MCU_FAMILY": "stm32h5xx",
+        "TARGET_MCU": "stm32h5f5",
+        "TARGET_MCU_VARIANT": "stm32h5f5vjyxq"
+      }
+    },
+    {
+      "name": "stm32h5f5-zjtx",
+      "inherits": "stm32",
+      "toolchainFile": "${sourceDir}/build/${presetName}/_deps/emil-src/cmake/toolchain-arm-gcc-m33-fpv5-sp-d16.cmake",
+      "cacheVariables": {
+        "TARGET_CORTEX": "m33",
+        "TARGET_MCU_FAMILY": "stm32h5xx",
+        "TARGET_MCU": "stm32h5f5",
+        "TARGET_MCU_VARIANT": "stm32h5f5zjtx"
       }
     },
     {
@@ -442,6 +490,66 @@
       "name": "stm32h5f5-MinSizeRel",
       "configuration": "MinSizeRel",
       "configurePreset": "stm32h5f5"
+    },
+    {
+      "name": "stm32h5f5-ijkxq-Debug",
+      "configuration": "Debug",
+      "configurePreset": "stm32h5f5-ijkxq"
+    },
+    {
+      "name": "stm32h5f5-ijkxq-RelWithDebInfo",
+      "configuration": "RelWithDebInfo",
+      "configurePreset": "stm32h5f5-ijkxq"
+    },
+    {
+      "name": "stm32h5f5-ijkxq-MinSizeRel",
+      "configuration": "MinSizeRel",
+      "configurePreset": "stm32h5f5-ijkxq"
+    },
+    {
+      "name": "stm32h5f5-ijtxq-Debug",
+      "configuration": "Debug",
+      "configurePreset": "stm32h5f5-ijtxq"
+    },
+    {
+      "name": "stm32h5f5-ijtxq-RelWithDebInfo",
+      "configuration": "RelWithDebInfo",
+      "configurePreset": "stm32h5f5-ijtxq"
+    },
+    {
+      "name": "stm32h5f5-ijtxq-MinSizeRel",
+      "configuration": "MinSizeRel",
+      "configurePreset": "stm32h5f5-ijtxq"
+    },
+    {
+      "name": "stm32h5f5-vjyxq-Debug",
+      "configuration": "Debug",
+      "configurePreset": "stm32h5f5-vjyxq"
+    },
+    {
+      "name": "stm32h5f5-vjyxq-RelWithDebInfo",
+      "configuration": "RelWithDebInfo",
+      "configurePreset": "stm32h5f5-vjyxq"
+    },
+    {
+      "name": "stm32h5f5-vjyxq-MinSizeRel",
+      "configuration": "MinSizeRel",
+      "configurePreset": "stm32h5f5-vjyxq"
+    },
+    {
+      "name": "stm32h5f5-zjtx-Debug",
+      "configuration": "Debug",
+      "configurePreset": "stm32h5f5-zjtx"
+    },
+    {
+      "name": "stm32h5f5-zjtx-RelWithDebInfo",
+      "configuration": "RelWithDebInfo",
+      "configurePreset": "stm32h5f5-zjtx"
+    },
+    {
+      "name": "stm32h5f5-zjtx-MinSizeRel",
+      "configuration": "MinSizeRel",
+      "configurePreset": "stm32h5f5-zjtx"
     },
     {
       "name": "Windows-Release",

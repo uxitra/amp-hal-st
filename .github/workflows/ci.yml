@@ -112,7 +112,11 @@ jobs:
             "stm32h5e4",
             "stm32h5e5",
             "stm32h5f4",
-            "stm32h5f5"
+            "stm32h5f5",
+            "stm32h5f5-ijkxq",
+            "stm32h5f5-ijtxq",
+            "stm32h5f5-vjyxq",
+            "stm32h5f5-zjtx"
           ]
         include:
           - gcc: "8-2019-q3"
@@ -182,7 +186,11 @@ jobs:
             "stm32h5e4",
             "stm32h5e5",
             "stm32h5f4",
-            "stm32h5f5"
+            "stm32h5f5",
+            "stm32h5f5-ijkxq",
+            "stm32h5f5-ijtxq",
+            "stm32h5f5-vjyxq",
+            "stm32h5f5-zjtx"
           ]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
