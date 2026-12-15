@@ -106,7 +106,13 @@ function(halst_target_linker_scripts)
 endfunction()
 
 function(halst_target_default_linker_scripts target)
-    halst_target_linker_scripts(TARGET ${target} LINKER_SCRIPTS ${CMAKE_CURRENT_FUNCTION_LIST_DIR}/ldscripts/mem_${TARGET_MCU}.ld ${CMAKE_CURRENT_FUNCTION_LIST_DIR}/ldscripts/sections.ld)
+    set(memory_script ${CMAKE_CURRENT_FUNCTION_LIST_DIR}/ldscripts/mem_${TARGET_MCU}.ld)
+    if (TARGET_MCU_VARIANT AND EXISTS ${CMAKE_CURRENT_FUNCTION_LIST_DIR}/ldscripts/mem_${TARGET_MCU_VARIANT}.ld)
+        # A variant-specific memory layout takes precedence, e.g. for parts with a smaller flash
+        set(memory_script ${CMAKE_CURRENT_FUNCTION_LIST_DIR}/ldscripts/mem_${TARGET_MCU_VARIANT}.ld)
+    endif()
+
+    halst_target_linker_scripts(TARGET ${target} LINKER_SCRIPTS ${memory_script} ${CMAKE_CURRENT_FUNCTION_LIST_DIR}/ldscripts/sections.ld)
 endfunction()
 
 emil_exclude_directory_from_clang_format(.)

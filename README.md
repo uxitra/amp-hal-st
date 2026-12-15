@@ -48,6 +48,8 @@ halst_target_default_init(myprogram)
 
 ```
 
+`halst_target_default_linker_scripts` uses the memory layout `st/ldscripts/mem_<TARGET_MCU>.ld`. When `TARGET_MCU_VARIANT` is set and a matching `st/ldscripts/mem_<TARGET_MCU_VARIANT>.ld` exists, that layout is used instead, for example for the 3-Mbyte STM32H5E4/H5E5 "K" parts (e.g. `TARGET_MCU_VARIANT=stm32h5e4ikkx`).
+
 ## How to test the software
 
 Due to the nature of amp-hal-st: a HAL implementation, there are no included automated tests. Testing should be done in-context on the target hardware.
