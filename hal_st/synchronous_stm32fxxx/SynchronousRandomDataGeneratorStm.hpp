@@ -3,6 +3,8 @@
 
 #include "generated/stm32fxxx/PeripheralTable.hpp"
 #include "hal/synchronous_interfaces/SynchronousRandomDataGenerator.hpp"
+#include <array>
+#include <cstdint>
 
 #if defined(HAS_PERIPHERAL_RNG)
 
@@ -19,6 +21,14 @@ namespace hal
 
     private:
         void Reset();
+
+#if defined(STM32H5E4xx) || defined(STM32H5E5xx) || defined(STM32H5F4xx) || defined(STM32H5F5xx)
+        void RecoverFromSeedError();
+        void AccumulateNoiseSourceErrors();
+        uint32_t FailingNoiseSources() const;
+
+        std::array<uint8_t, 9> noiseSourceErrors{};
+#endif
     };
 }
 

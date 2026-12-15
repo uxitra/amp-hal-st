@@ -318,7 +318,11 @@ namespace hal
         if ((peripheralI2c[instance]->ISR & I2C_ISR_BERR) != 0)
         {
             peripheralI2c[instance]->ICR |= I2C_ISR_BERR;
+#if defined(STM32H5E4xx) || defined(STM32H5E5xx) || defined(STM32H5F4xx) || defined(STM32H5F5xx)
+            // ES0639 I2C: a bus error can be detected spuriously in controller mode, the transfer continues normally
+#else
             BusError();
+#endif
         }
 
         if ((peripheralI2c[instance]->ISR & I2C_ISR_ARLO) != 0)

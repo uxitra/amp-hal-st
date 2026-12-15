@@ -7,6 +7,10 @@
 
 namespace hal
 {
+    // ES0639 System: on STM32H5Exxx/5Fxxx the first flash erase or program operation after power-on or wake-up from
+    // Standby makes the flash memory inaccessible for about 240 us, freezing any CPU fetch or read from flash. This is not
+    // worked around here; applications sensitive to it must execute that first operation, the vector table, and critical
+    // interrupt handlers from SRAM.
     namespace detail
     {
         template<typename alignment>
