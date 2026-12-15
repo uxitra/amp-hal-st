@@ -267,7 +267,7 @@ g_pfnVectors:
 	.word	0
 	.word	0
 	.word	HASH_IRQHandler
-	.word	0
+	.word	PKA_IRQHandler
 	.word	CEC_IRQHandler
 	.word	TIM12_IRQHandler
 	.word	TIM13_IRQHandler
@@ -696,6 +696,9 @@ g_pfnVectors:
 
 	.weak	HASH_IRQHandler
 	.thumb_set HASH_IRQHandler,Default_Handler
+
+	.weak	PKA_IRQHandler
+	.thumb_set PKA_IRQHandler,Default_Handler
 
 	.weak	CEC_IRQHandler
 	.thumb_set CEC_IRQHandler,Default_Handler

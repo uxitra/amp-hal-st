@@ -223,7 +223,7 @@ g_pfnVectors:
 	.word	TIM15_IRQHandler
 	.word	TIM16_IRQHandler
 	.word	TIM17_IRQHandler
-	.word	0
+	.word	OTG_FS_IRQHandler
 	.word	CRS_IRQHandler
 	.word	UCPD1_IRQHandler
 	.word	FMC_IRQHandler
@@ -572,6 +572,9 @@ g_pfnVectors:
 
 	.weak	TIM17_IRQHandler
 	.thumb_set TIM17_IRQHandler,Default_Handler
+
+	.weak	OTG_FS_IRQHandler
+	.thumb_set OTG_FS_IRQHandler,Default_Handler
 
 	.weak	CRS_IRQHandler
 	.thumb_set CRS_IRQHandler,Default_Handler

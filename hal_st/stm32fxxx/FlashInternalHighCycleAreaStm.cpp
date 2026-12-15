@@ -9,9 +9,16 @@
 
 namespace
 {
+#if defined(STM32H5E4xx) || defined(STM32H5E5xx) || defined(STM32H5F4xx)
+    // HAL defines FLASH_EDATA_SECTOR_NB as 8 for these devices, but RM0517 specifies up to 16 high-cycle sectors per bank
+    constexpr uint32_t edataSectorsPerBank{ 16 };
+#else
+    constexpr uint32_t edataSectorsPerBank{ FLASH_EDATA_SECTOR_NB };
+#endif
+
     constexpr uint32_t fullSize{ FLASH_EDATA_SIZE };
     constexpr uint32_t fullbankSize{ fullSize / 2 };
-    constexpr uint32_t sectorSize{ fullbankSize / FLASH_EDATA_SECTOR_NB };
+    constexpr uint32_t sectorSize{ fullbankSize / edataSectorsPerBank };
     const uint32_t activeBankEndAddress{ FLASH_EDATA_BASE_NS + fullbankSize };
 
     void Copy(const uint16_t* begin, const uint16_t* end, uint16_t* destination)

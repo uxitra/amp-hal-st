@@ -3,6 +3,23 @@
 
 #if defined(USB_OTG_FS)
 
+namespace
+{
+#if defined(STM32H5)
+    // On STM32H5 the OTG_FS D+/D- lines are additional functions that are not routed through the GPIO alternate function multiplexer,
+    // and there is no OTG_FS_ID pin
+    hal::GpioPinStm& UsbFsPin(hal::GpioPinStm&)
+    {
+        return hal::dummyPinStm;
+    }
+#else
+    hal::GpioPinStm& UsbFsPin(hal::GpioPinStm& pin)
+    {
+        return pin;
+    }
+#endif
+}
+
 extern "C" void OTG_FS_IRQHandler(void)
 {
     static_cast<hal::UsbLinkLayerStm&>(hal::UsbLinkLayerStm::Instance()).IrqHandler();
@@ -10,6 +27,15 @@ extern "C" void OTG_FS_IRQHandler(void)
 
 void HAL_PCD_MspInit(PCD_HandleTypeDef* hpcd)
 {
+#if defined(PWR_USBSCR_USB33SV)
+    // VDDUSB must be ready and validated before the OTG_FS can be used (RM0517 PWR_USBSCR.USB33SV)
+    HAL_PWREx_EnableUSBVoltageDetector();
+    while (!__HAL_PWR_GET_FLAG(PWR_FLAG_USB33RDY))
+    {
+    }
+    HAL_PWREx_EnableVddUSB();
+#endif
+
     __USB_OTG_FS_CLK_ENABLE();
 
     HAL_NVIC_SetPriority(OTG_FS_IRQn, 0, 0);
@@ -75,9 +101,9 @@ namespace hal
         , powerSwitch(powerSwitch)
         , vbus(vbus)
         , overCurrent(overCurrent)
-        , id(id, hal::PinConfigTypeStm::usbFsId, 0)
-        , dm(dm, hal::PinConfigTypeStm::usbFsDm, 0)
-        , dp(dp, hal::PinConfigTypeStm::usbFsDp, 0)
+        , id(UsbFsPin(id), hal::PinConfigTypeStm::usbFsId, 0)
+        , dm(UsbFsPin(dm), hal::PinConfigTypeStm::usbFsDm, 0)
+        , dp(UsbFsPin(dp), hal::PinConfigTypeStm::usbFsDp, 0)
     {
         pcd.pData = this;
         pcd.Instance = USB_OTG_FS;

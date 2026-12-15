@@ -28,6 +28,7 @@ void ConfigureDefaultClockStm32H5EF()
     RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSI;
     RCC_OscInitStruct.HSIState = RCC_HSI_ON;
     RCC_OscInitStruct.HSIDiv = RCC_HSI_DIV1;
+    RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
     RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
     RCC_OscInitStruct.PLL.PLLSource = RCC_PLL1_SOURCE_HSI;
     RCC_OscInitStruct.PLL.PLLM = 4;  // Divides the 64MHz HSI to 16MHz
@@ -40,6 +41,9 @@ void ConfigureDefaultClockStm32H5EF()
     RCC_OscInitStruct.PLL.PLLFRACN = 0;
     HAL_RCC_OscConfig(&RCC_OscInitStruct);
 
+    // RM0517 table 39: programming delay 0b10 for 5 wait states, set before increasing the frequency
+    MODIFY_REG(FLASH->ACR, FLASH_ACR_WRHIGHFREQ, FLASH_ACR_WRHIGHFREQ_1);
+
     // Select PLL as system clock source and configure the HCLK, PCLK1, PCLK2 and PCLK3
     // clocks dividers
     RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK | RCC_CLOCKTYPE_SYSCLK | RCC_CLOCKTYPE_PCLK1 | RCC_CLOCKTYPE_PCLK2 | RCC_CLOCKTYPE_PCLK3;
@@ -49,7 +53,4 @@ void ConfigureDefaultClockStm32H5EF()
     RCC_ClkInitStruct.APB2CLKDivider = RCC_HCLK_DIV1;
     RCC_ClkInitStruct.APB3CLKDivider = RCC_HCLK_DIV1;
     HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_5);
-
-    // RM0517 table 39: programming delay 0b10 for 5 wait states
-    MODIFY_REG(FLASH->ACR, FLASH_ACR_WRHIGHFREQ, FLASH_ACR_WRHIGHFREQ_1);
 }
