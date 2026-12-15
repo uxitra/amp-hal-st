@@ -92,6 +92,10 @@ namespace hal
         pcd.Init.vbus_sensing_enable = DISABLE;
         pcd.Init.use_dedicated_ep1 = DISABLE;
         HAL_PCD_Init(&pcd);
+#if defined(STM32H5E5xx) || defined(STM32H5F5xx)
+        // On these devices HAL USB_CoreInit() does not activate the FS PHY (RM0517 OTG_GCCFG.PWRDWN)
+        pcd.Instance->GCCFG |= USB_OTG_GCCFG_PWRDWN;
+#endif
 
         HAL_PCDEx_SetRxFiFo(&pcd, 0x80);
         HAL_PCDEx_SetTxFiFo(&pcd, 0, 0x40);

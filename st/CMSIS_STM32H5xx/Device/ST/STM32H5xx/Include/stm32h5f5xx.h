@@ -9117,8 +9117,8 @@ typedef struct
 #define ETH_MACPPSCR_TIMESEL_Msk                      (0x1UL << ETH_MACPPSCR_TIMESEL_Pos) /*!< 0x10000000 */
 #define ETH_MACPPSCR_TIMESEL                          ETH_MACPPSCR_TIMESEL_Msk  /* Time Select */
 #define ETH_MACPPSCR_MCGREN0_Pos                      (7U)
-#define ETH_MACPPSCR_MCGREN0_Msk                      (0x1UL << ETH_MACPPSCR_TIMESEL_Pos) /*!< 0x00000080 */
-#define ETH_MACPPSCR_MCGREN0                          ETH_MACPPSCR_TIMESEL_Msk  /* MCGR Mode Enable for PPS0 Output */
+#define ETH_MACPPSCR_MCGREN0_Msk                      (0x1UL << ETH_MACPPSCR_MCGREN0_Pos) /*!< 0x00000080 */
+#define ETH_MACPPSCR_MCGREN0                          ETH_MACPPSCR_MCGREN0_Msk  /* MCGR Mode Enable for PPS0 Output */
 #define ETH_MACPPSCR_TRGTMODSEL0_Pos                  (5U)
 #define ETH_MACPPSCR_TRGTMODSEL0_Msk                  (0x3UL << ETH_MACPPSCR_TRGTMODSEL0_Pos) /*!< 0x00000060 */
 #define ETH_MACPPSCR_TRGTMODSEL0                      ETH_MACPPSCR_TRGTMODSEL0_Msk  /* Target Time Register Mode for PPS Output */
@@ -10814,28 +10814,28 @@ typedef struct
 
 /****************  Bit definition for DMA2D_FGCLUT register  *****************/
 #define DMA2D_FGCLUT_BLUE_Pos         (0U)
-#define DMA2D_FGCLUT_BLUE_Msk         (0xFFU << DMA2D_FGCLUT0_BLUE_Pos)  /*!< 0x000000FF */
-#define DMA2D_FGCLUT_BLUE             DMA2D_FGCLUT0_BLUE_Msk             /*!< Blue */
+#define DMA2D_FGCLUT_BLUE_Msk         (0xFFU << DMA2D_FGCLUT_BLUE_Pos)  /*!< 0x000000FF */
+#define DMA2D_FGCLUT_BLUE             DMA2D_FGCLUT_BLUE_Msk             /*!< Blue */
 #define DMA2D_FGCLUT_GREEN_Pos        (8U)
-#define DMA2D_FGCLUT_GREEN_Msk        (0xFFU << DMA2D_FGCLUT0_GREEN_Pos) /*!< 0x0000FF00 */
-#define DMA2D_FGCLUT_GREEN            DMA2D_FGCLUT0_GREEN_Msk            /*!< Green */
+#define DMA2D_FGCLUT_GREEN_Msk        (0xFFU << DMA2D_FGCLUT_GREEN_Pos) /*!< 0x0000FF00 */
+#define DMA2D_FGCLUT_GREEN            DMA2D_FGCLUT_GREEN_Msk            /*!< Green */
 #define DMA2D_FGCLUT_RED_Pos          (16U)
-#define DMA2D_FGCLUT_RED_Msk          (0xFFU << DMA2D_FGCLUT0_RED_Pos)   /*!< 0x00FF0000 */
-#define DMA2D_FGCLUT_RED              DMA2D_FGCLUT0_RED_Msk              /*!< Red */
+#define DMA2D_FGCLUT_RED_Msk          (0xFFU << DMA2D_FGCLUT_RED_Pos)   /*!< 0x00FF0000 */
+#define DMA2D_FGCLUT_RED              DMA2D_FGCLUT_RED_Msk              /*!< Red */
 #define DMA2D_FGCLUT_ALPHA_Pos        (24U)
-#define DMA2D_FGCLUT_ALPHA_Msk        (0xFFU << DMA2D_FGCLUT0_ALPHA_Pos) /*!< 0xFF000000 */
-#define DMA2D_FGCLUT_ALPHA            DMA2D_FGCLUT0_ALPHA_Msk            /*!< Alpha */
+#define DMA2D_FGCLUT_ALPHA_Msk        (0xFFU << DMA2D_FGCLUT_ALPHA_Pos) /*!< 0xFF000000 */
+#define DMA2D_FGCLUT_ALPHA            DMA2D_FGCLUT_ALPHA_Msk            /*!< Alpha */
 
 /****************  Bit definition for DMA2D_BGCLUT register  *****************/
 #define DMA2D_BGCLUT_BLUE_Pos         (0U)
 #define DMA2D_BGCLUT_BLUE_Msk         (0xFFU << DMA2D_BGCLUT_BLUE_Pos)   /*!< 0x000000FF */
-#define DMA2D_BGCLUT_BLUE             DMA2D_BGCLUT0_BLUE_Msk             /*!< Blue */
+#define DMA2D_BGCLUT_BLUE             DMA2D_BGCLUT_BLUE_Msk             /*!< Blue */
 #define DMA2D_BGCLUT_GREEN_Pos        (8U)
 #define DMA2D_BGCLUT_GREEN_Msk        (0xFFU << DMA2D_BGCLUT_GREEN_Pos)  /*!< 0x0000FF00 */
-#define DMA2D_BGCLUT_GREEN            DMA2D_BGCLUT0_GREEN_Msk            /*!< Green */
+#define DMA2D_BGCLUT_GREEN            DMA2D_BGCLUT_GREEN_Msk            /*!< Green */
 #define DMA2D_BGCLUT_RED_Pos          (16U)
 #define DMA2D_BGCLUT_RED_Msk          (0xFFU << DMA2D_BGCLUT_RED_Pos)    /*!< 0x00FF0000 */
-#define DMA2D_BGCLUT_RED              DMA2D_BGCLUT0_RED_Msk              /*!< Red */
+#define DMA2D_BGCLUT_RED              DMA2D_BGCLUT_RED_Msk              /*!< Red */
 #define DMA2D_BGCLUT_ALPHA_Pos        (24U)
 #define DMA2D_BGCLUT_ALPHA_Msk        (0xFFU << DMA2D_BGCLUT_ALPHA_Pos)  /*!< 0xFF000000 */
 #define DMA2D_BGCLUT_ALPHA            DMA2D_BGCLUT_ALPHA_Msk             /*!< Alpha */
@@ -11622,7 +11622,7 @@ typedef struct
 /******************  Bit definition for EXTI_SWIER3 register  ******************/
 #define EXTI_SWIER3_SWIER64_Pos              (0U)
 #define EXTI_SWIER3_SWIER64_Msk              (0x1UL << EXTI_SWIER3_SWIER64_Pos)     /*!< 0x00000001 */
-#define EXTI_SWIER3_SWIER64                  EXTI_SWIER2_SWIER64_Msk                /*!< Software Interrupt on line 64 */
+#define EXTI_SWIER3_SWIER64                  EXTI_SWIER3_SWIER64_Msk                /*!< Software Interrupt on line 64 */
 #define EXTI_SWIER3_SWIER66_Pos              (2U)
 #define EXTI_SWIER3_SWIER66_Msk              (0x1UL << EXTI_SWIER3_SWIER66_Pos)     /*!< 0x00000004 */
 #define EXTI_SWIER3_SWIER66                  EXTI_SWIER3_SWIER66_Msk                /*!< Software Interrupt on line 66 */
@@ -16992,7 +16992,7 @@ typedef struct
 #define TIM_ECR_IDIR_0                      (0x01UL << TIM_ECR_IDIR_Pos)            /*!< 0x00000001 */
 #define TIM_ECR_IDIR_1                      (0x02UL << TIM_ECR_IDIR_Pos)            /*!< 0x00000002 */
 #define TIM_ECR_IBLK_Pos                    (3U)
-#define TIM_ECR_IBLK_Msk                    (0x5UL << TIM_ECR_IBLK_Pos)             /*!< 0x00000018 */
+#define TIM_ECR_IBLK_Msk                    (0x3UL << TIM_ECR_IBLK_Pos)             /*!< 0x00000018 */
 #define TIM_ECR_IBLK                        TIM_ECR_IBLK_Msk                        /*!<IBLK[1:0] bits (Index blanking)*/
 #define TIM_ECR_IBLK_0                      (0x01UL << TIM_ECR_IBLK_Pos)            /*!< 0x00000008 */
 #define TIM_ECR_IBLK_1                      (0x02UL << TIM_ECR_IBLK_Pos)            /*!< 0x00000010 */
@@ -18910,8 +18910,8 @@ typedef struct
 #define SDMMC_IDMABASER_IDMABASER           ((uint32_t)0xFFFFFFFF)                  /*!< Memory base address register */
 
 /*****************  Bit definition for SDMMC_IDMALAR) register  ***************/
-#define SDMMC_IDMALAR_IDMALA_Pos            (0U)
-#define SDMMC_IDMALAR_IDMALA_Msk            (0x3FFFUL << SDMMC_IDMALAR_IDMALA_Pos)  /*!< 0x00003FFF */
+#define SDMMC_IDMALAR_IDMALA_Pos            (2U)
+#define SDMMC_IDMALAR_IDMALA_Msk            (0x3FFFUL << SDMMC_IDMALAR_IDMALA_Pos)  /*!< 0x0000FFFC */
 #define SDMMC_IDMALAR_IDMALA                SDMMC_IDMALAR_IDMALA_Msk                /*!< Linked list item address offset */
 #define SDMMC_IDMALAR_ABR_Pos               (29U)
 #define SDMMC_IDMALAR_ABR_Msk               (0x1UL << SDMMC_IDMALAR_ABR_Pos)        /*!< 0x20000000 */
@@ -20600,25 +20600,25 @@ typedef struct
 #define RAMCFG_WPR2_P55WP_Pos               (23U)
 #define RAMCFG_WPR2_P55WP_Msk               (0x1UL << RAMCFG_WPR2_P55WP_Pos)        /*!< 0x00800000 */
 #define RAMCFG_WPR2_P55WP                   RAMCFG_WPR2_P55WP_Msk                   /*!< Write Protection Page 55 */
-#define RAMCFG_WPR2_P56WP_Pos               (25U)
+#define RAMCFG_WPR2_P56WP_Pos               (24U)
 #define RAMCFG_WPR2_P56WP_Msk               (0x1UL << RAMCFG_WPR2_P56WP_Pos)        /*!< 0x01000000 */
 #define RAMCFG_WPR2_P56WP                   RAMCFG_WPR2_P56WP_Msk                   /*!< Write Protection Page 56 */
-#define RAMCFG_WPR2_P57WP_Pos               (26U)
+#define RAMCFG_WPR2_P57WP_Pos               (25U)
 #define RAMCFG_WPR2_P57WP_Msk               (0x1UL << RAMCFG_WPR2_P57WP_Pos)        /*!< 0x02000000 */
 #define RAMCFG_WPR2_P57WP                   RAMCFG_WPR2_P57WP_Msk                   /*!< Write Protection Page 57 */
-#define RAMCFG_WPR2_P58WP_Pos               (27U)
+#define RAMCFG_WPR2_P58WP_Pos               (26U)
 #define RAMCFG_WPR2_P58WP_Msk               (0x1UL << RAMCFG_WPR2_P58WP_Pos)        /*!< 0x04000000 */
 #define RAMCFG_WPR2_P58WP                   RAMCFG_WPR2_P58WP_Msk                   /*!< Write Protection Page 58 */
-#define RAMCFG_WPR2_P59WP_Pos               (28U)
+#define RAMCFG_WPR2_P59WP_Pos               (27U)
 #define RAMCFG_WPR2_P59WP_Msk               (0x1UL << RAMCFG_WPR2_P59WP_Pos)        /*!< 0x08000000 */
 #define RAMCFG_WPR2_P59WP                   RAMCFG_WPR2_P59WP_Msk                   /*!< Write Protection Page 59 */
-#define RAMCFG_WPR2_P60WP_Pos               (29U)
+#define RAMCFG_WPR2_P60WP_Pos               (28U)
 #define RAMCFG_WPR2_P60WP_Msk               (0x1UL << RAMCFG_WPR2_P60WP_Pos)        /*!< 0x10000000 */
 #define RAMCFG_WPR2_P60WP                   RAMCFG_WPR2_P60WP_Msk                   /*!< Write Protection Page 60 */
-#define RAMCFG_WPR2_P61WP_Pos               (30U)
+#define RAMCFG_WPR2_P61WP_Pos               (29U)
 #define RAMCFG_WPR2_P61WP_Msk               (0x1UL << RAMCFG_WPR2_P61WP_Pos)        /*!< 0x20000000 */
 #define RAMCFG_WPR2_P61WP                   RAMCFG_WPR2_P61WP_Msk                   /*!< Write Protection Page 61 */
-#define RAMCFG_WPR2_P62WP_Pos               (31U)
+#define RAMCFG_WPR2_P62WP_Pos               (30U)
 #define RAMCFG_WPR2_P62WP_Msk               (0x1UL << RAMCFG_WPR2_P62WP_Pos)        /*!< 0x40000000 */
 #define RAMCFG_WPR2_P62WP                   RAMCFG_WPR2_P62WP_Msk                   /*!< Write Protection Page 62 */
 #define RAMCFG_WPR2_P63WP_Pos               (31U)
@@ -20682,7 +20682,7 @@ typedef struct
 #define RAMCFG_WPR3_P81WP                   RAMCFG_WPR3_P81WP_Msk                   /*!< Write Protection Page 81 */
 #define RAMCFG_WPR3_P82WP_Pos               (18U)
 #define RAMCFG_WPR3_P82WP_Msk               (0x1UL << RAMCFG_WPR3_P82WP_Pos)        /*!< 0x00040000 */
-#define RAMCFG_WPR3_P82WP                   RAMCFG_WPR2_P82WP_Msk                   /*!< Write Protection Page 82 */
+#define RAMCFG_WPR3_P82WP                   RAMCFG_WPR3_P82WP_Msk                   /*!< Write Protection Page 82 */
 #define RAMCFG_WPR3_P83WP_Pos               (19U)
 #define RAMCFG_WPR3_P83WP_Msk               (0x1UL << RAMCFG_WPR3_P83WP_Pos)        /*!< 0x00080000 */
 #define RAMCFG_WPR3_P83WP                   RAMCFG_WPR3_P83WP_Msk                   /*!< Write Protection Page 83 */
@@ -20698,25 +20698,25 @@ typedef struct
 #define RAMCFG_WPR3_P87WP_Pos               (23U)
 #define RAMCFG_WPR3_P87WP_Msk               (0x1UL << RAMCFG_WPR3_P87WP_Pos)        /*!< 0x00800000 */
 #define RAMCFG_WPR3_P87WP                   RAMCFG_WPR3_P87WP_Msk                   /*!< Write Protection Page 87 */
-#define RAMCFG_WPR3_P88WP_Pos               (25U)
+#define RAMCFG_WPR3_P88WP_Pos               (24U)
 #define RAMCFG_WPR3_P88WP_Msk               (0x1UL << RAMCFG_WPR3_P88WP_Pos)        /*!< 0x01000000 */
 #define RAMCFG_WPR3_P88WP                   RAMCFG_WPR3_P88WP_Msk                   /*!< Write Protection Page 88 */
-#define RAMCFG_WPR3_P89WP_Pos               (26U)
+#define RAMCFG_WPR3_P89WP_Pos               (25U)
 #define RAMCFG_WPR3_P89WP_Msk               (0x1UL << RAMCFG_WPR3_P89WP_Pos)        /*!< 0x02000000 */
 #define RAMCFG_WPR3_P89WP                   RAMCFG_WPR3_P89WP_Msk                   /*!< Write Protection Page 89 */
-#define RAMCFG_WPR3_P90WP_Pos               (27U)
+#define RAMCFG_WPR3_P90WP_Pos               (26U)
 #define RAMCFG_WPR3_P90WP_Msk               (0x1UL << RAMCFG_WPR3_P90WP_Pos)        /*!< 0x04000000 */
 #define RAMCFG_WPR3_P90WP                   RAMCFG_WPR3_P90WP_Msk                   /*!< Write Protection Page 90 */
-#define RAMCFG_WPR3_P91WP_Pos               (28U)
+#define RAMCFG_WPR3_P91WP_Pos               (27U)
 #define RAMCFG_WPR3_P91WP_Msk               (0x1UL << RAMCFG_WPR3_P91WP_Pos)        /*!< 0x08000000 */
 #define RAMCFG_WPR3_P91WP                   RAMCFG_WPR3_P91WP_Msk                   /*!< Write Protection Page 91 */
-#define RAMCFG_WPR3_P92WP_Pos               (29U)
+#define RAMCFG_WPR3_P92WP_Pos               (28U)
 #define RAMCFG_WPR3_P92WP_Msk               (0x1UL << RAMCFG_WPR3_P92WP_Pos)        /*!< 0x10000000 */
 #define RAMCFG_WPR3_P92WP                   RAMCFG_WPR3_P92WP_Msk                   /*!< Write Protection Page 92 */
-#define RAMCFG_WPR3_P93WP_Pos               (30U)
+#define RAMCFG_WPR3_P93WP_Pos               (29U)
 #define RAMCFG_WPR3_P93WP_Msk               (0x1UL << RAMCFG_WPR3_P93WP_Pos)        /*!< 0x20000000 */
 #define RAMCFG_WPR3_P93WP                   RAMCFG_WPR3_P93WP_Msk                   /*!< Write Protection Page 93 */
-#define RAMCFG_WPR3_P94WP_Pos               (31U)
+#define RAMCFG_WPR3_P94WP_Pos               (30U)
 #define RAMCFG_WPR3_P94WP_Msk               (0x1UL << RAMCFG_WPR3_P94WP_Pos)        /*!< 0x40000000 */
 #define RAMCFG_WPR3_P94WP                   RAMCFG_WPR3_P94WP_Msk                   /*!< Write Protection Page 94 */
 #define RAMCFG_WPR3_P95WP_Pos               (31U)
@@ -20778,7 +20778,7 @@ typedef struct
 #define RAMCFG_WPR4_P110WP_Msk              (0x1UL << RAMCFG_WPR4_P110WP_Pos)        /*!< 0x00004000 */
 #define RAMCFG_WPR4_P110WP                  RAMCFG_WPR4_P110WP_Msk                   /*!< Write Protection Page 110 */
 #define RAMCFG_WPR4_P111WP_Pos              (15U)
-#define RAMCFG_WPR4_P111WP_Msk              (0x1UL << RAMCFG_WPR4_P111P_Pos)         /*!< 0x00008000 */
+#define RAMCFG_WPR4_P111WP_Msk              (0x1UL << RAMCFG_WPR4_P111WP_Pos)         /*!< 0x00008000 */
 #define RAMCFG_WPR4_P111WP                  RAMCFG_WPR4_P111WP_Msk                   /*!< Write Protection Page 111 */
 #define RAMCFG_WPR4_P112WP_Pos              (16U)
 #define RAMCFG_WPR4_P112WP_Msk              (0x1UL << RAMCFG_WPR4_P112WP_Pos)        /*!< 0x00010000 */
@@ -24423,7 +24423,7 @@ typedef struct
 
 /********************  Bits definition for TAMP_OR register  ***************/
 #define TAMP_OR_OUT3_RMP_Pos               (1U)
-#define TAMP_OR_OUT3_RMP_Msk               (0x2UL << TAMP_OR_OUT3_RMP_Pos)         /*!< 0x00000006 */
+#define TAMP_OR_OUT3_RMP_Msk               (0x3UL << TAMP_OR_OUT3_RMP_Pos)         /*!< 0x00000006 */
 #define TAMP_OR_OUT3_RMP                   TAMP_OR_OUT3_RMP_Msk
 #define TAMP_OR_OUT3_RMP_0                 (0x1UL << TAMP_OR_OUT3_RMP_Pos)         /*!< 0x00100000 */
 #define TAMP_OR_OUT3_RMP_1                 (0x2UL << TAMP_OR_OUT3_RMP_Pos)         /*!< 0x00200000 */
@@ -25375,9 +25375,9 @@ typedef struct
 #define GTZC_CFGR4_GPDMA1_Msk               (0x01UL << GTZC_CFGR4_GPDMA1_Pos)
 #define GTZC_CFGR4_GPDMA2_Pos               (1U)
 #define GTZC_CFGR4_GPDMA2_Msk               (0x01UL << GTZC_CFGR4_GPDMA2_Pos)
-#define GTZC_CFGR4_FLASH_Pos                (2U)
+#define GTZC_CFGR4_FLASH_Pos                (3U)
 #define GTZC_CFGR4_FLASH_Msk                (0x01UL << GTZC_CFGR4_FLASH_Pos)
-#define GTZC_CFGR4_FLASH_REG_Pos            (3U)
+#define GTZC_CFGR4_FLASH_REG_Pos            (2U)
 #define GTZC_CFGR4_FLASH_REG_Msk            (0x01UL << GTZC_CFGR4_FLASH_REG_Pos)
 
 #define GTZC_CFGR4_OTFDEC1_Pos              (4U)
@@ -25508,7 +25508,7 @@ typedef struct
 #define GTZC_TZSC1_SECCFGR2_OPAMP_Msk           GTZC_CFGR2_OPAMP_Msk
 #define GTZC_TZSC1_SECCFGR2_COMP_Pos            GTZC_CFGR2_COMP_Pos
 #define GTZC_TZSC1_SECCFGR2_COMP_Msk            GTZC_CFGR2_COMP_Msk
-#define GTZC_TZSC1_SECCFGR2_FDCAN3_Po           GTZC_CFGR2_FDCAN3_Pos
+#define GTZC_TZSC1_SECCFGR2_FDCAN3_Pos           GTZC_CFGR2_FDCAN3_Pos
 #define GTZC_TZSC1_SECCFGR2_FDCAN3_Msk          GTZC_CFGR2_FDCAN3_Msk
 #define GTZC_TZSC1_SECCFGR2_TIM1_Pos            GTZC_CFGR2_TIM1_Pos
 #define GTZC_TZSC1_SECCFGR2_TIM1_Msk            GTZC_CFGR2_TIM1_Msk
@@ -25678,7 +25678,7 @@ typedef struct
 #define GTZC_TZSC1_PRIVCFGR1_UART9_Pos          GTZC_CFGR1_UART9_Pos
 #define GTZC_TZSC1_PRIVCFGR1_UART9_Msk          GTZC_CFGR1_UART9_Msk
 #define GTZC_TZSC1_PRIVCFGR1_UART12_Pos         GTZC_CFGR1_UART12_Pos
-#define GTZC_TZSC1_PRIVCFGR1_UART12Msk          GTZC_CFGR1_UART12_Msk
+#define GTZC_TZSC1_PRIVCFGR1_UART12_Msk          GTZC_CFGR1_UART12_Msk
 #define GTZC_TZSC1_PRIVCFGR1_DTS_Pos            GTZC_CFGR1_DTS_Pos
 #define GTZC_TZSC1_PRIVCFGR1_DTS_Msk            GTZC_CFGR1_DTS_Msk
 #define GTZC_TZSC1_PRIVCFGR1_LPTIM2_Pos         GTZC_CFGR1_LPTIM2_Pos
@@ -25720,7 +25720,7 @@ typedef struct
 #define GTZC_TZSC1_PRIVCFGR2_SAI2_Pos           GTZC_CFGR2_SAI2_Pos
 #define GTZC_TZSC1_PRIVCFGR2_SAI2_Msk           GTZC_CFGR2_SAI2_Msk
 #define GTZC_TZSC1_PRIVCFGR2_LTDC_Pos           GTZC_CFGR2_LTDC_Pos
-#define GTZC_TZSC1_PRIVCFGR2_LTDC_Msk
+#define GTZC_TZSC1_PRIVCFGR2_LTDC_Msk           GTZC_CFGR2_LTDC_Msk
 #define GTZC_TZSC1_PRIVCFGR2_GFXTIM_Pos         GTZC_CFGR2_GFXTIM_Pos
 #define GTZC_TZSC1_PRIVCFGR2_GFXTIM_Msk         GTZC_CFGR2_GFXTIM_Msk
 #define GTZC_TZSC1_PRIVCFGR2_SPI5_Pos           GTZC_CFGR2_SPI5_Pos
@@ -28362,11 +28362,11 @@ typedef struct
 #define I3C_TIMINGR2_STALLR_Msk             (0x1UL << I3C_TIMINGR2_STALLR_Pos)
 #define I3C_TIMINGR2_STALLR                 I3C_TIMINGR2_STALLR_Msk
 #define I3C_TIMINGR2_STALLS_Pos             (5U)
-#define I3C_TIMINGR2_STALLS_Msk             (0x1UL << I3C_TIMINGR2_STALLC_Pos)
-#define I3C_TIMINGR2_STALLS                 I3C_TIMINGR2_STALLC_Msk
+#define I3C_TIMINGR2_STALLS_Msk             (0x1UL << I3C_TIMINGR2_STALLS_Pos)
+#define I3C_TIMINGR2_STALLS                 I3C_TIMINGR2_STALLS_Msk
 #define I3C_TIMINGR2_STALLL_Pos             (6U)
-#define I3C_TIMINGR2_STALLL_Msk             (0x1UL << I3C_TIMINGR2_STALLS_Pos)
-#define I3C_TIMINGR2_STALLL                 I3C_TIMINGR2_STALLS_Msk
+#define I3C_TIMINGR2_STALLL_Msk             (0x1UL << I3C_TIMINGR2_STALLL_Pos)
+#define I3C_TIMINGR2_STALLL                 I3C_TIMINGR2_STALLL_Msk
 #define I3C_TIMINGR2_STALL_Pos              (8U)
 #define I3C_TIMINGR2_STALL_Msk              (0xFFUL << I3C_TIMINGR2_STALL_Pos)      /*!< 0x0000FF00 */
 #define I3C_TIMINGR2_STALL                  I3C_TIMINGR2_STALL_Msk                  /*!< Controller Stall duration */
