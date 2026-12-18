@@ -67,3 +67,21 @@ halst_target_default_linker_scripts(examples_st.blink_discovery_h5f5j)
 halst_target_default_init(examples_st.blink_discovery_h5f5j)
 
 emil_generate_artifacts(TARGET examples_st.blink_discovery_h5f5j LST MAP BIN HEX)
+
+######################################################################
+
+add_executable(examples_st.blink_nucleo_h5e5zj MainNucleoH5E5ZJ.cpp)
+emil_build_for(examples_st.blink_nucleo_h5e5zj
+    TARGET_MCU stm32h5e5
+    PREREQUISITE_BOOL HALST_BUILD_EXAMPLES
+)
+
+target_link_libraries(examples_st.blink_nucleo_h5e5zj PRIVATE
+    services.util
+    hal_st.instantiations
+)
+
+halst_target_default_linker_scripts(examples_st.blink_nucleo_h5e5zj)
+halst_target_default_init(examples_st.blink_nucleo_h5e5zj)
+
+emil_generate_artifacts(TARGET examples_st.blink_nucleo_h5e5zj LST MAP BIN HEX)

@@ -84,6 +84,15 @@ namespace main_
 #endif
         hal::GpioPinStm ledBlue{ hal::Port::B, 7 };
     };
+
+    // NUCLEO-H5E5ZJ, pins taken from the STM32CubeH5 BSP. The green LED is active high, the red and blue LEDs are active low.
+    struct Nucleo144H5E5ZJUi
+    {
+        hal::GpioPinStm buttonOne{ hal::Port::C, 13, hal::Drive::Default, hal::Speed::Default, hal::WeakPull::Down };
+        hal::GpioPinStm ledGreen{ hal::Port::A, 3 };
+        hal::GpioPinStm ledRed{ hal::Port::F, 0 };
+        hal::GpioPinStm ledBlue{ hal::Port::E, 5 };
+    };
 }
 
 #endif
