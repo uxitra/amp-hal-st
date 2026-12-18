@@ -24,10 +24,12 @@ namespace hal
 
 #if defined(STM32H5E4xx) || defined(STM32H5E5xx) || defined(STM32H5F4xx) || defined(STM32H5F5xx)
         void RecoverFromSeedError();
+        void CountSeedErrorRecovery();
         void AccumulateNoiseSourceErrors();
         uint32_t FailingNoiseSources() const;
 
         std::array<uint8_t, 9> noiseSourceErrors{};
+        uint32_t consecutiveSeedErrorRecoveries = 0;
 #endif
     };
 }

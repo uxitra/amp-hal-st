@@ -11,6 +11,7 @@ namespace
     constexpr uint32_t noiseSourceErrorThreshold = 3;
     constexpr int minimumActiveNoiseSources = 6;
     constexpr uint32_t allNoiseSources = 0x1ff;
+    constexpr uint32_t maximumConsecutiveSeedErrorRecoveries = 8;
 }
 #endif
 
@@ -64,6 +65,9 @@ namespace hal
             if ((RNG->SR & RNG_SR_DRDY) != 0)
             {
                 uint32_t data = RNG->DR;
+#if defined(STM32H5E4xx) || defined(STM32H5E5xx) || defined(STM32H5F4xx) || defined(STM32H5F5xx)
+                consecutiveSeedErrorRecoveries = 0;
+#endif
                 infra::ByteRange dataRange = infra::MakeByteRange(data);
                 dataRange.shrink_from_back_to(result.size());
 
@@ -102,9 +106,11 @@ namespace hal
 #if defined(STM32H5E4xx) || defined(STM32H5E5xx) || defined(STM32H5F4xx) || defined(STM32H5F5xx)
     // ES0639 RNG: seed errors may be reported continuously in specific environmental conditions. This is handled by
     // the RM0517 seed error management (auto-reset enabled): clear SEIS, and when the error persists or an oscillator
-    // keeps failing, mask the failing oscillators and reset the conditioning logic.
+    // keeps failing, mask the failing oscillators and reset the conditioning logic. The recovery is bounded: when no
+    // random data is obtained after a number of consecutive recoveries, the RNG is considered failing.
     void SynchronousRandomDataGeneratorStm::RecoverFromSeedError()
     {
+        CountSeedErrorRecovery();
         AccumulateNoiseSourceErrors();
         RNG->SR &= ~RNG_SR_SEIS;
 
@@ -134,10 +140,17 @@ namespace hal
             if ((RNG->SR & RNG_SR_SECS) == 0)
                 break;
 
+            CountSeedErrorRecovery();
             AccumulateNoiseSourceErrors();
         }
 
         RNG->CR |= RNG_CR_RNGEN;
+    }
+
+    void SynchronousRandomDataGeneratorStm::CountSeedErrorRecovery()
+    {
+        if (++consecutiveSeedErrorRecoveries > maximumConsecutiveSeedErrorRecoveries)
+            std::abort(); // The RNG does not recover from seed errors
     }
 
     void SynchronousRandomDataGeneratorStm::AccumulateNoiseSourceErrors()
